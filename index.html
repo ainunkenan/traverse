@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRAVERSE</title>
   <!-- Dynamic Favicon (Otomatis diperbarui dari Logo Aplikasi TRAVERSE) -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="./logo traverse_3.png" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="./logo traverse_3.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -24,7 +24,7 @@
     }
 
     /* Gaya Lembar Dokumen Resmi PDF */
-   .doc-sheet {
+    .doc-sheet {
       background: #ffffff;
       color: #000000;
       font-family: "Times New Roman", Times, serif;
@@ -129,7 +129,7 @@
         overflow: visible !important;
         background: #ffffff !important;
       }
-     .doc-sheet {
+      .doc-sheet {
         box-shadow: none !important;
         margin: 0 !important;
         padding: 2mm 2mm 9mm 2mm !important;
@@ -183,7 +183,7 @@
     <div class="flex-1 flex items-center justify-center p-4">
       <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-800">
         <div class="bg-slate-900 px-8 py-8 text-center text-white">
-         <div id="login-logo-wrap" class="mx-auto mb-3.5 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
+          <div id="login-logo-wrap" class="mx-auto mb-3.5 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
             <img src="./logo traverse_3.png" alt="Logo TRAVERSE" class="w-full h-full object-cover" />
           </div>
           <h1 class="text-2xl font-extrabold tracking-widest">TRAVERSE</h1>
@@ -296,7 +296,7 @@
     <header class="no-print bg-slate-900 text-white shadow-lg border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
-         <div id="nav-logo-wrap" class="w-11 h-11 rounded-xl flex items-center justify-center overflow-hidden shadow">
+          <div id="nav-logo-wrap" class="w-11 h-11 rounded-xl flex items-center justify-center overflow-hidden shadow">
             <img src="./logo traverse_3.png" alt="Logo TRAVERSE" class="w-full h-full object-cover" />
           </div>
           <div>
@@ -370,9 +370,6 @@
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">Bagian A</span>
             <h3 class="text-base font-extrabold text-slate-900">Data Umum Surat Tugas, Kegiatan &amp; Pejabat Penandatangan</h3>
           </div>
-          <span id="badge-lama-hari" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-extrabold">
-            Lama Perjalanan: 1 Hari
-          </span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -408,22 +405,10 @@
             <input type="text" id="inp-kota-asal" value="Pamekasan"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none" />
           </div>
-          <div>
+          <div class="md:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Tempat Tujuan *</label>
             <input type="text" id="inp-kota-tujuan" placeholder="Contoh: Jakarta Pusat"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tgl Berangkat *</label>
-              <input type="date" id="inp-tgl-berangkat" onchange="recalculateTripDays()"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tgl Kembali *</label>
-              <input type="date" id="inp-tgl-kembali" onchange="recalculateTripDays()"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none" />
-            </div>
           </div>
 
           <!-- PEJABAT PEMBUAT KOMITMEN (PPK) -->
@@ -458,12 +443,12 @@
         </div>
       </section>
 
-     <!-- BAGIAN B: RINCIAN BIAYA PER PELAKSANA -->
+      <!-- BAGIAN B: RINCIAN BIAYA PER PELAKSANA -->
       <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
         <div class="border-b border-slate-100 pb-3">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">Bagian B</span>
-          <h3 class="text-base font-extrabold text-slate-900">Pelaksana, Nomor SPD &amp; Rincian Biaya Perjalanan Dinas</h3>
-          <p class="text-xs text-slate-500">Isi <strong>Nomor SPD &amp; Tanggal SPD</strong> masing-masing pelaksana, pilih <strong>Status Bukti</strong> pada setiap item, dan pastikan total hari Uang Harian tidak melebihi lama perjalanan.</p>
+          <h3 class="text-base font-extrabold text-slate-900">Pelaksana, Nomor SPD, Tanggal Perjalanan &amp; Rincian Biaya</h3>
+          <p class="text-xs text-slate-500">Isi <strong>Nomor SPD, Tanggal SPD, serta Tanggal Berangkat–Kembali</strong> masing-masing pelaksana, pilih <strong>Status Bukti</strong> pada setiap item, dan pastikan total hari Uang Harian tidak melebihi lama perjalanan pelaksana tersebut.</p>
         </div>
 
         <div id="pelaksana-list-container" class="space-y-6"></div>
@@ -1172,14 +1157,12 @@
     }
 
     /**
-     * PERHITUNGAN LAMA PERJALANAN & SINKRONISASI TANGGAL ST -> SPD
+     * PERHITUNGAN LAMA PERJALANAN PER PELAKSANA & SINKRONISASI TANGGAL
      */
-    function getTripDurationDays() {
-      const s = document.getElementById("inp-tgl-berangkat").value;
-      const e = document.getElementById("inp-tgl-kembali").value;
-      if (!s || !e) return 1;
-      const d1 = new Date(s + "T00:00:00");
-      const d2 = new Date(e + "T00:00:00");
+    function getPelaksanaDurationDays(p) {
+      if (!p || !p.tglBerangkat || !p.tglKembali) return 1;
+      const d1 = new Date(p.tglBerangkat + "T00:00:00");
+      const d2 = new Date(p.tglKembali + "T00:00:00");
       const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
       return diff >= 1 ? diff : 1;
     }
@@ -1192,13 +1175,52 @@
           const inp = document.getElementById(`pelaksana-tgl-spd-${idx}`);
           if (inp) inp.value = newDate;
         }
+        if (!p._datesTouched) {
+          p.tglBerangkat = newDate;
+          p.tglKembali = newDate;
+          const bInp = document.getElementById(`pelaksana-tgl-berangkat-${idx}`);
+          const kInp = document.getElementById(`pelaksana-tgl-kembali-${idx}`);
+          if (bInp) bInp.value = newDate;
+          if (kInp) kInp.value = newDate;
+          const badge = document.getElementById(`pelaksana-lama-badge-${idx}`);
+          if (badge) badge.textContent = "Lama: 1 Hari";
+        }
       });
     }
 
-    function recalculateTripDays() {
-      const days = getTripDurationDays();
-      document.getElementById("badge-lama-hari").textContent = "Lama Perjalanan: " + days + " Hari";
-      renderPelaksanaCards();
+    function onChangePelaksanaDate(pIdx, field, newVal) {
+      const p = pelaksanaList[pIdx];
+      if (!p) return;
+      p[field] = newVal;
+      p._datesTouched = true;
+
+      if (field === "tglBerangkat" && p.tglBerangkat && (!p.tglKembali || p.tglKembali < p.tglBerangkat)) {
+        p.tglKembali = p.tglBerangkat;
+        const endInp = document.getElementById(`pelaksana-tgl-kembali-${pIdx}`);
+        if (endInp) endInp.value = p.tglKembali;
+      }
+
+      // Jika tanggal Pelaksana 1 diubah, salin ke pelaksana lain yang tanggalnya belum diubah manual
+      if (pIdx === 0) {
+        pelaksanaList.forEach((otherP, idx) => {
+          if (idx > 0 && !otherP._datesTouched) {
+            otherP.tglBerangkat = p.tglBerangkat;
+            otherP.tglKembali = p.tglKembali;
+            const bInp = document.getElementById(`pelaksana-tgl-berangkat-${idx}`);
+            const kInp = document.getElementById(`pelaksana-tgl-kembali-${idx}`);
+            if (bInp) bInp.value = otherP.tglBerangkat;
+            if (kInp) kInp.value = otherP.tglKembali;
+          }
+        });
+      }
+
+      pelaksanaList.forEach((itemP, idx) => {
+        const badge = document.getElementById(`pelaksana-lama-badge-${idx}`);
+        if (badge) {
+          badge.textContent = "Lama: " + getPelaksanaDurationDays(itemP) + " Hari";
+        }
+      });
+
       updateTotalsAndValidationUI(true);
     }
 
@@ -1222,8 +1244,6 @@
       document.getElementById("inp-kegiatan").value = "";
       document.getElementById("inp-kota-asal").value = satkerProfile.kotaKedudukan || "Pamekasan";
       document.getElementById("inp-kota-tujuan").value = "";
-      document.getElementById("inp-tgl-berangkat").value = todayIso;
-      document.getElementById("inp-tgl-kembali").value = todayIso;
       document.getElementById("inp-no-bukti").value = "";
 
       pelaksanaList = [
@@ -1234,7 +1254,10 @@
           jabatan: currentUser ? currentUser.jabatan : "",
           noSpd: "",
           tglSpd: todayIso,
+          tglBerangkat: todayIso,
+          tglKembali: todayIso,
           _tglSpdTouched: false,
+          _datesTouched: false,
           items: [
             { kategori: "Uang Harian", uraian: "Uang Harian Perjalanan Dinas", vol: 1, harga: 0, statusBukti: "" }
           ]
@@ -1250,7 +1273,7 @@
         "Lain-lain": false
       };
 
-      recalculateTripDays();
+      renderPelaksanaCards();
       renderNominatifColumnsSelector();
       updateTotalsAndValidationUI(false);
     }
@@ -1276,8 +1299,6 @@
       document.getElementById("inp-kegiatan").value = "Melaksanakan Contoh Kegiatan Koordinasi dan Konsultasi Perjalanan Dinas Tahun 2026";
       document.getElementById("inp-kota-asal").value = satkerProfile.kotaKedudukan || "Pamekasan";
       document.getElementById("inp-kota-tujuan").value = "Jakarta Pusat";
-      document.getElementById("inp-tgl-berangkat").value = "2026-11-10";
-      document.getElementById("inp-tgl-kembali").value = "2026-11-12";
       document.getElementById("inp-no-bukti").value = "";
 
       if (preservedPpk !== "") {
@@ -1297,7 +1318,10 @@
           jabatan: "Karakter Fiktif",
           noSpd: "CONTOH/SPD-001/2026",
           tglSpd: "2026-11-06",
+          tglBerangkat: "2026-11-10",
+          tglKembali: "2026-11-12",
           _tglSpdTouched: true,
+          _datesTouched: true,
           items: [
             { kategori: "Transport PP", uraian: "Transportasi PP Kedudukan - Tujuan (Contoh)", vol: 1, harga: 1500000, statusBukti: "ada bukti" },
             { kategori: "Penginapan", uraian: "Biaya Penginapan / Hotel (2 Malam)", vol: 2, harga: 650000, statusBukti: "ada bukti" },
@@ -1315,15 +1339,19 @@
         "Lain-lain": false
       };
 
-      recalculateTripDays();
+      renderPelaksanaCards();
       renderNominatifColumnsSelector();
       updateTotalsAndValidationUI(false);
       showToast("Contoh data simulasi karakter fiktif berhasil dimuat.", "info");
     }
 
     function addPelaksanaCard() {
-      const days = getTripDurationDays();
+      const firstP = pelaksanaList[0];
       const defaultTglSpd = document.getElementById("inp-tgl-st").value || new Date().toISOString().split("T")[0];
+      const defaultBerangkat = (firstP && firstP.tglBerangkat) || defaultTglSpd;
+      const defaultKembali = (firstP && firstP.tglKembali) || defaultBerangkat;
+      const days = getPelaksanaDurationDays({ tglBerangkat: defaultBerangkat, tglKembali: defaultKembali });
+
       pelaksanaList.push({
         nip: "",
         nama: "",
@@ -1331,7 +1359,10 @@
         jabatan: "",
         noSpd: "",
         tglSpd: defaultTglSpd,
+        tglBerangkat: defaultBerangkat,
+        tglKembali: defaultKembali,
         _tglSpdTouched: false,
+        _datesTouched: false,
         items: [
           { kategori: "Uang Harian", uraian: "Uang Harian Perjalanan Dinas", vol: days, harga: 0, statusBukti: "" }
         ]
@@ -1403,10 +1434,10 @@
 
     function renderPelaksanaCards() {
       const container = document.getElementById("pelaksana-list-container");
-      const maxDays = getTripDurationDays();
       container.innerHTML = "";
 
       pelaksanaList.forEach((p, pIdx) => {
+        const maxDays = getPelaksanaDurationDays(p);
         const uhDays = p.items
           .filter((it) => it.kategori === "Uang Harian")
           .reduce((sum, it) => sum + (Number(it.vol) || 0), 0);
@@ -1480,6 +1511,7 @@
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs font-extrabold">${pIdx + 1}</span>
                 <span class="text-sm font-extrabold text-slate-900">Pelaksana ${pIdx + 1}${p.nama ? ": " + escapeHtml(p.nama) : ""}</span>
+                <span id="pelaksana-lama-badge-${pIdx}" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-extrabold">Lama: ${maxDays} Hari</span>
               </div>
               <div class="flex items-center gap-2">
                 <select onchange="onSelectPegawaiFromDirectory(${pIdx}, this.value)"
@@ -1514,7 +1546,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-blue-50/70 border border-blue-200 rounded-xl p-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-blue-50/70 border border-blue-200 rounded-xl p-3">
               <div>
                 <label class="block text-[11px] font-bold text-blue-900 mb-1">Nomor SPD (Pelaksana ${pIdx + 1}) *</label>
                 <input type="text" value="${escapeAttr(p.noSpd || "")}" placeholder="Contoh: WIM.15.IMI.10-PR.04.01/20"
@@ -1525,6 +1557,18 @@
                 <label class="block text-[11px] font-bold text-blue-900 mb-1">Tanggal SPD (Pelaksana ${pIdx + 1}) *</label>
                 <input type="date" id="pelaksana-tgl-spd-${pIdx}" value="${escapeAttr(p.tglSpd || "")}"
                   onchange="pelaksanaList[${pIdx}].tglSpd = this.value; pelaksanaList[${pIdx}]._tglSpdTouched = true;"
+                  class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-blue-900 mb-1">Tgl Berangkat (Pelaksana ${pIdx + 1}) *</label>
+                <input type="date" id="pelaksana-tgl-berangkat-${pIdx}" value="${escapeAttr(p.tglBerangkat || "")}"
+                  onchange="onChangePelaksanaDate(${pIdx}, 'tglBerangkat', this.value)"
+                  class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-blue-900 mb-1">Tgl Kembali (Pelaksana ${pIdx + 1}) *</label>
+                <input type="date" id="pelaksana-tgl-kembali-${pIdx}" value="${escapeAttr(p.tglKembali || "")}"
+                  onchange="onChangePelaksanaDate(${pIdx}, 'tglKembali', this.value)"
                   class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-semibold" />
               </div>
             </div>
@@ -1631,10 +1675,10 @@
 
     function updateTotalsAndValidationUI(notifyOnExceed = false) {
       let grandTotal = 0;
-      const maxDays = getTripDurationDays();
       if (!window._uhExceedState) window._uhExceedState = {};
 
       pelaksanaList.forEach((p, pIdx) => {
+        const maxDays = getPelaksanaDurationDays(p);
         let pTotal = 0;
         let uhDays = 0;
 
@@ -1676,7 +1720,7 @@
         });
 
         if (isExceeded && !window._uhExceedState[pIdx] && notifyOnExceed) {
-          showToast(`Peringatan: Volume Uang Harian Pelaksana ${pIdx + 1} (${uhDays} hari) melebihi lama kegiatan (${maxDays} hari)!`, "error");
+          showToast(`Peringatan: Volume Uang Harian Pelaksana ${pIdx + 1} (${uhDays} hari) melebihi lama perjalanan (${maxDays} hari)!`, "error");
         }
         window._uhExceedState[pIdx] = isExceeded;
       });
@@ -1732,8 +1776,6 @@
         { id: "inp-kegiatan", label: "Maksud Perjalanan Dinas" },
         { id: "inp-kota-asal", label: "Tempat Berangkat" },
         { id: "inp-kota-tujuan", label: "Tempat Tujuan" },
-        { id: "inp-tgl-berangkat", label: "Tanggal Berangkat" },
-        { id: "inp-tgl-kembali", label: "Tanggal Kembali" },
         { id: "sel-ppk", label: "Pejabat Pembuat Komitmen (PPK)" },
         { id: "sel-bendahara", label: "Bendahara Pengeluaran" }
       ];
@@ -1746,7 +1788,6 @@
         }
       }
 
-      const maxDays = getTripDurationDays();
       let grandTotal = 0;
 
       for (let i = 0; i < pelaksanaList.length; i++) {
@@ -1763,7 +1804,16 @@
           if (notifyUser) showToast("Tanggal SPD Pelaksana " + (i + 1) + " wajib diisi.", "error");
           return false;
         }
+        if (!String(p.tglBerangkat || "").trim() || !String(p.tglKembali || "").trim()) {
+          if (notifyUser) showToast("Tanggal Berangkat dan Tanggal Kembali Pelaksana " + (i + 1) + " wajib diisi.", "error");
+          return false;
+        }
+        if (p.tglKembali < p.tglBerangkat) {
+          if (notifyUser) showToast("Tanggal Kembali Pelaksana " + (i + 1) + " tidak boleh lebih awal dari Tanggal Berangkat.", "error");
+          return false;
+        }
 
+        const maxDays = getPelaksanaDurationDays(p);
         let uhDays = 0;
         for (let j = 0; j < p.items.length; j++) {
           const it = p.items[j];
@@ -1822,8 +1872,17 @@
         jabatan: p.jabatan,
         noSpd: p.noSpd || "",
         tglSpd: p.tglSpd || "",
+        tglBerangkat: p.tglBerangkat || "",
+        tglKembali: p.tglKembali || "",
+        lamaHari: getPelaksanaDurationDays(p),
         items: JSON.parse(JSON.stringify(p.items || []))
       }));
+
+      const allStartDates = cleanPelaksana.map((p) => p.tglBerangkat).filter(Boolean).sort();
+      const allEndDates = cleanPelaksana.map((p) => p.tglKembali).filter(Boolean).sort();
+      const overallBerangkat = allStartDates[0] || "";
+      const overallKembali = allEndDates[allEndDates.length - 1] || overallBerangkat;
+      const maxLamaHari = cleanPelaksana.reduce((mx, p) => Math.max(mx, p.lamaHari || 1), 1);
 
       return {
         draftId: activeDraftId,
@@ -1835,9 +1894,9 @@
           kegiatan: document.getElementById("inp-kegiatan").value.trim(),
           kotaAsal: document.getElementById("inp-kota-asal").value.trim(),
           kotaTujuan: document.getElementById("inp-kota-tujuan").value.trim(),
-          tglBerangkat: document.getElementById("inp-tgl-berangkat").value,
-          tglKembali: document.getElementById("inp-tgl-kembali").value,
-          lamaHari: getTripDurationDays(),
+          tglBerangkat: overallBerangkat,
+          tglKembali: overallKembali,
+          lamaHari: maxLamaHari,
           noBukti: document.getElementById("inp-no-bukti").value.trim(),
           namaPpk: ppkObj ? ppkObj.nama : "",
           nipPpk: ppkObj ? ppkObj.nip : "",
@@ -1931,7 +1990,6 @@
       const tahunAnggaran = g.tglDokumen ? g.tglDokumen.split("-")[0] : new Date().getFullYear();
       const tglDokIndo = formatDateIndo(g.tglDokumen);
       const tglStIndo = formatDateIndo(g.tglSt);
-      const rentangTglKegiatan = formatDateRangeIndo(g.tglBerangkat, g.tglKembali);
       const kotaTitimangsa = g.kotaAsal || satkerProfile.kotaKedudukan || "Pamekasan";
 
       const rawKegiatan = String(g.kegiatan || "").trim();
@@ -1965,6 +2023,9 @@
         activeCols.forEach((c) => { colTotals[c] += pCatSum[c]; });
         nomGrandTotal += pRowTotal;
 
+        const pRentangTgl = formatDateRangeIndo(p.tglBerangkat || g.tglBerangkat, p.tglKembali || g.tglKembali);
+        const pLamaHari = Number(p.lamaHari) || getPelaksanaDurationDays(p);
+
         const dynamicCells = activeCols
           .map((c) => `<td>${formatRpCell(pCatSum[c])}</td>`)
           .join("");
@@ -1979,8 +2040,8 @@
             <td style="text-align:center;">${escapeHtml(p.pangkat || "-")}</td>
             <td style="text-align:center;">${escapeHtml(p.jabatan || "-")}</td>
             <td style="text-align:center;">${escapeHtml(g.kotaTujuan || "-")}</td>
-            <td style="text-align:center;">${escapeHtml(rentangTglKegiatan)}</td>
-            <td style="text-align:center;white-space:nowrap;">${g.lamaHari} hari</td>
+            <td style="text-align:center;">${escapeHtml(pRentangTgl)}</td>
+            <td style="text-align:center;white-space:nowrap;">${pLamaHari} hari</td>
             ${dynamicCells}
             <td>${formatRpCell(pRowTotal)}</td>
             <td style="vertical-align:top;text-align:left;height:46px;padding:4px 6px;">${idx + 1}.</td>
@@ -2551,8 +2612,6 @@
       document.getElementById("inp-kegiatan").value = g.kegiatan || "";
       document.getElementById("inp-kota-asal").value = g.kotaAsal || "";
       document.getElementById("inp-kota-tujuan").value = g.kotaTujuan || "";
-      document.getElementById("inp-tgl-berangkat").value = g.tglBerangkat || "";
-      document.getElementById("inp-tgl-kembali").value = g.tglKembali || "";
       document.getElementById("inp-no-bukti").value = g.noBukti || "";
 
       const ppkIndex = pejabatData.ppkList.findIndex((p) => p.nip === g.nipPpk || p.nama === g.namaPpk);
@@ -2567,16 +2626,19 @@
         onSelectPejabat("bendahara");
       }
 
-      // Kompatibel dengan draft baru (SPD per pelaksana) maupun draft lama (SPD di general)
+      // Kompatibel dengan draft baru maupun draft lama
       pelaksanaList = (d.pelaksanaList || []).map((p) => ({
         ...p,
         noSpd: p.noSpd || g.noSpd || "",
         tglSpd: p.tglSpd || g.tglSpd || g.tglSt || "",
-        _tglSpdTouched: true
+        tglBerangkat: p.tglBerangkat || g.tglBerangkat || g.tglSt || "",
+        tglKembali: p.tglKembali || g.tglKembali || g.tglSt || "",
+        _tglSpdTouched: true,
+        _datesTouched: true
       }));
       nominatifColumns = Object.assign({}, d.nominatifColumns || nominatifColumns);
 
-      recalculateTripDays();
+      renderPelaksanaCards();
       renderNominatifColumnsSelector();
       updateTotalsAndValidationUI(false);
       switchTab("preview");
