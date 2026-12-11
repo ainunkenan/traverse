@@ -512,7 +512,7 @@
               class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">
               Simpan ke Riwayat &amp; Rekap
             </button>
-            <button type="button" onclick="printOfficialPdf()"
+            <button type="button" id="btn-print-pdf" onclick="printOfficialPdf()"
               class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow">
               Cetak / Simpan PDF
             </button>
@@ -1966,11 +1966,30 @@
       return `traverse_sppdrampung_perjadin_${safeNoSt}_${safeKegiatan}`;
     }
 
-    function printOfficialPdf() {
+    async function printOfficialPdf() {
       renderAllOfficialSheets();
       const snap = getFormSnapshot();
       const fileName = buildPdfFileName(snap.general.noSt, snap.general.kegiatan);
       document.title = fileName;
+
+      // Simpan otomatis ke database sebelum dialog cetak terbuka (kecuali data simulasi contoh)
+      const isSampleData = String(snap.general.noSt || "").trim().toUpperCase() === "CONTOH/ST-001/2026";
+      if (!isSampleData) {
+        const printBtn = document.getElementById("btn-print-pdf");
+        if (printBtn) {
+          printBtn.disabled = true;
+          printBtn.textContent = "Menyimpan & Menyiapkan PDF...";
+        }
+        try {
+          await saveCurrentDraftToServer(true);
+        } finally {
+          if (printBtn) {
+            printBtn.disabled = false;
+            printBtn.textContent = "Cetak / Simpan PDF";
+          }
+        }
+      }
+
       window.print();
     }
 
@@ -2526,10 +2545,12 @@
     /**
      * RIWAYAT & REKAP (SIMPAN, MUAT, HAPUS)
      */
-    async function saveCurrentDraftToServer() {
+    async function saveCurrentDraftToServer(isAutoSave = false) {
       const btn = document.getElementById("btn-save-draft");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+      }
 
       try {
         const snap = getFormSnapshot();
@@ -2544,12 +2565,24 @@
         activeDraftId = res.draftId;
         userDrafts = res.drafts || [];
         renderHistoryList();
-        showToast(res.message, "success");
+        showToast(
+          isAutoSave
+            ? "Data otomatis tersimpan ke Riwayat & Rekap. Silakan lanjutkan cetak PDF."
+            : res.message,
+          "success"
+        );
       } catch (err) {
-        showToast(err.message, "error");
+        showToast(
+          isAutoSave
+            ? "Gagal menyimpan otomatis ke database (" + err.message + "), namun dokumen tetap dapat dicetak."
+            : err.message,
+          "error"
+        );
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan ke Riwayat & Rekap";
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Simpan ke Riwayat & Rekap";
+        }
       }
     }
 
